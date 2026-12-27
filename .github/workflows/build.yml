@@ -20,7 +20,7 @@ jobs:
       - name: Tes transpiler
         run: node transpiler/test.js
       - name: Ambil font JetBrains Mono
-        run: curl -fL -o app/src/main/assets/JetBrainsMono-Regular.ttf https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf
+        run: curl -fL --create-dirs -o app/src/main/assets/JetBrainsMono-Regular.ttf https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf
       - name: Build APK
         run: gradle :app:assembleDebug --no-daemon
       - name: Terbitkan APK
