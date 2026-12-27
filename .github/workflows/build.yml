@@ -1,0 +1,32 @@
+name: Build KDroid APK
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Tes transpiler
+        run: node transpiler/test.js
+      - name: Ambil font JetBrains Mono
+        run: curl -fL -o app/src/main/assets/JetBrainsMono-Regular.ttf https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf
+      - name: Build APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Terbitkan APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk KDroid.apk
+          gh release delete apk --yes --cleanup-tag || true
+          gh release create apk KDroid.apk --title "KDroid APK" --notes "Build terbaru" --target "$GITHUB_SHA"
