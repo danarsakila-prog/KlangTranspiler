@@ -1,14 +1,7 @@
-# KDroid
+# Klang (klang-2.10)
 
-Editor teks Android untuk bahasa K (klang-1.2).
+Aplikasi Android: editor + terminal untuk bahasa K. Branch ini terpisah dari KDroid di `main`.
 
-- APK: halaman Releases, file `KDroid.apk`
-- Di aplikasi: tekan **Transpiler** (unduh/perbarui), lalu **Run**
-- Transpiler: `transpiler/transpiler.js`
-
-## Aturan bahasa
-- Baris pertama `using screenio`; variabel butuh `using variable`
-- Komentar pakai `#`
-- Fungsi: `fn banner() { ... }`, dipanggil `banner();` (belum ada parameter)
-- Output `textout!("...") nl;`, input `ichar(nama);`
-- Berhenti di error pertama
+    klangc main.k -i main.klc
+    klang-act -r main.klc
+    klang-act -p main.klc

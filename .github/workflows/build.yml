@@ -1,7 +1,7 @@
-name: Build KDroid APK
+name: Build APK
 on:
   push:
-    branches: [main]
+    branches: [klang-app]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,20 +13,15 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: 17
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
-      - name: Tes transpiler
-        run: node transpiler/test.js
-      - name: Ambil font JetBrains Mono
-        run: curl -fL --create-dirs -o app/src/main/assets/JetBrainsMono-Regular.ttf https://raw.githubusercontent.com/JetBrains/JetBrainsMono/v2.304/fonts/ttf/JetBrainsMono-Regular.ttf
-      - name: Build APK
-        run: gradle :app:assembleDebug --no-daemon
+      - run: gradle assembleDebug
       - name: Terbitkan APK
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk KDroid.apk
-          gh release delete apk --yes --cleanup-tag || true
-          gh release create apk KDroid.apk --title "KDroid APK" --notes "Build terbaru" --target "$GITHUB_SHA"
+          cp app/build/outputs/apk/debug/app-debug.apk Klang.apk
+          gh release delete klang-apk --yes --cleanup-tag || true
+          gh release create klang-apk Klang.apk --title "Klang APK" --notes "Build terbaru dari branch klang-app" --target "$GITHUB_SHA" --latest=false

@@ -1,14 +1,14 @@
 plugins { id 'com.android.application' }
 
 android {
-    namespace 'com.danar.kdroid'
+    namespace 'com.klang.app'
     compileSdk 34
     defaultConfig {
-        applicationId 'com.danar.kdroid'
-        minSdk 24
+        applicationId 'com.klang.app'
+        minSdk 26
         targetSdk 34
         versionCode 1
-        versionName '1.0'
+        versionName '2.10'
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
